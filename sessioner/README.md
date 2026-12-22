@@ -10,4 +10,4 @@ En katalog per dragning. Namnet är `dragningens-namn-förnamn-efternamn`, med s
 
 Filmer och råmaterial läggs inte här. De är för stora för Git.
 
-Lägg bara in en session när talaren har sagt ja.
+**Repot är öppet, så alla kan läsa det som ligger här.** Lägg bara in en session när talaren har sagt ja till texten och bilderna.

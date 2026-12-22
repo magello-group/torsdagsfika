@@ -4,7 +4,7 @@ from collections import deque
 from concurrent.futures import ThreadPoolExecutor
 from . import cards, edit, farg, ram
 from .brand import FPS, W, H
-from .klipplista import Klipplista, BYT
+from .klipplista import Klipplista, BYT, TONA
 from .media import Reader, Writer, add_cover, duration
 
 LJUD = 'highpass=f=70,afftdn=nf=-30,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000'
@@ -32,7 +32,9 @@ class Bild:
         ut = self.F[kam].justera(im[kam], mask.get(kam)) if a < 1 else None
         if a <= 0: return np.ascontiguousarray(ut)
         n = self.p.roll('nara'); fr = ram.med_cirkel(lager, self.F[n].justera(im[n], mask.get(n), cirkelruta(self.p)))
-        return fr if a >= 1 else cv2.addWeighted(ut, 1 - a, fr, a, 0)
+        if a >= 1: return fr
+        if self.K.pa_vag_in(t) is not None: return ram.glid(ut, fr, a, 1 / FPS / TONA)
+        return cv2.addWeighted(ut, 1 - a, fr, a, 0)
     def rutor(self):
         cv2.setNumThreads(1); K, ko, start = self.K, deque(), time.time()
         with ThreadPoolExecutor(6) as pool:
@@ -42,7 +44,8 @@ class Bild:
                 mask = {r: q.mask(im[r]) for r, q in self.P.items() if r in kommer}; lager = None
                 if a > 0:
                     k = K.lage(t); lager = self.ram(k); s = t - K.tl[k]['start']
-                    if k > 0 and s < BYT: lager = cv2.addWeighted(self.ram(k - 1), 1 - s / BYT, lager, s / BYT, 0)
+                    ws = K.pa_vag_in(t); ny = ws is not None and K.tl[k]['start'] < ws + 1 / FPS      # en ny bild glider in utan rester av den förra
+                    if k > 0 and s < BYT and not ny: lager = cv2.addWeighted(self.ram(k - 1), 1 - s / BYT, lager, s / BYT, 0)
                 ko.append(pool.submit(self._ruta, t, a, self.p.roll(K.kamera(t)), im, mask, lager))
                 if len(ko) > 10: yield ko.popleft().result()
                 if i % 1800 == 1799: v = i / (time.time() - start); print('%3.0f %%  %.0f rutor/s, %.0f min kvar' % (100 * i / self.n, v, (self.n - i) / v / 60), flush=True)

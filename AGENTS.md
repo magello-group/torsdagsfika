@@ -2,7 +2,19 @@
 
 Följ den här processen när någon vill göra en film av en torsdagsdragning. Personen kan vara vem som helst på Magello och behöver inte kunna videoredigering. Prata svenska, använd enkla ord och skriv inga kommandon till personen. Du kör kommandona själv.
 
-**Första gången:** finns inte `.venv/`, kör `./installera.sh`. Den hämtar ungefär 1,1 GB, så säg det först. Kör sedan alla kommandon med `.venv/bin/python film.py …` från repots rot. `film.py` utan argument visar alla kommandon.
+Kör alla kommandon med `.venv/bin/python film.py …` från repots rot. `film.py` utan argument visar alla kommandon.
+
+## Första gången
+
+Gör det här om `.venv/` eller filen i `models/` saknas. Räkna med att personen bara har Claude-appen och aldrig har hört talas om Terminalen, Homebrew eller Python.
+
+1. **Berätta först, och vänta på ja:** "Jag behöver installera några program som gör filmen. Det tar en stund och några GB. En av dem är KB-Whisper, Kungliga bibliotekets språkmodell för svenskt tal (1,1 GB). Den körs på din dator, så ljudet skickas ingenstans." Kontrollera att det finns 40 GB ledigt.
+2. **Kör `bash installera.sh`** i bakgrunden och berätta hur det går. Skriptet kan köras flera gånger. Saknas något stannar det och säger vad:
+   - **`SAKNAS: Apples utvecklarverktyg`** (felkod 2): kör `xcode-select --install`. Be personen klicka på **Installera** i fönstret som dyker upp och säga till när det är klart.
+   - **`SAKNAS: Homebrew`** (felkod 3): förklara att det är ett vanligt gratisprogram som hämtar andra program. Fråga om lov, hämta `https://github.com/Homebrew/brew/releases/latest/download/Homebrew.pkg` och öppna filen med `open`. Personen klickar sig igenom och skriver datorns lösenord i Macens eget fönster.
+   - Kör sedan `bash installera.sh` igen.
+3. **Be aldrig om lösenordet i chatten.** Kräver något steg administratör och personen inte är det: be personen ta hjälp av den som sköter datorerna.
+4. Säg till när allt är installerat, och börja med frågorna.
 
 ## Magellos Design Guidelines gäller alltid
 
@@ -101,7 +113,7 @@ Allt om filmen står i `film.json` i filmens mapp. Fyll i den efter svaren. Se "
 12. **Rendera hela filmen:** `film.py rendera`, i bakgrunden. Räkna med en till två gånger föredragets längd på en M1. Datorn ska vara på och ansluten till ström.
 13. **Granska:** `film.py granska`. Titta på bilderna. Föredraget ska ligga runt −19 till −16 LUFS. Säg tydligt vad personen själv måste titta och lyssna på.
 14. **Leverera** allt i listan nedan. Personen publicerar själv på YouTube och magello.se.
-15. **Spara sessionen** i `sessioner/`, när talaren har sagt ja. Se `sessioner/README.md`.
+15. **Spara sessionen** i `sessioner/`, när talaren har sagt ja. Repot är öppet, så alla kan läsa texten och se bilderna. Se `sessioner/README.md`.
 
 ## film.json
 
@@ -163,7 +175,7 @@ Allt läggs i filmens `export/`. Mallarna finns i `mallar/`.
 
 ## Tal till text
 
-Körs på den egna datorn med `whisper-cli` och Kungliga bibliotekets svenska modell. Ljudet skickas inte till någon tjänst.
+Görs med KB-Whisper Large, Kungliga bibliotekets språkmodell för svenskt tal (`KBLab/kb-whisper-large`, bygger på OpenAI:s öppna Whisper, licens Apache 2.0). Den körs på den egna datorn med `whisper-cli`. Ljudet skickas inte till någon tjänst.
 
 - `film.py text` tar ungefär en fjärdedel till en tredjedel av ljudets längd på en M1.
 - **Namn och engelska facktermer blir ofta fel.** Skriv dem i `ord` innan du kör. Läs sedan hela `arbete/tal-numrerat.txt` och rätta mot presentationen. Kontrollera resten med talaren.
@@ -209,6 +221,7 @@ Tiderna räknas från titelkortets start, 8,43 s in i filmen. Allt finns i `Moti
 - Intro med `series/torsdagsfika/intro.mov`, titelkort med dyk och `magello-intro-15s`. Inget tal över introt.
 - **Ingen musik under föredraget**, bara talarens röst. Musik finns i intro och outro.
 - Ppt-bilder klipps in när de visas på skärmen: 16 s för en ny bild, 11 s för ett nytt steg. **Pratar talaren längre än 60 s om samma bild visas den en gång till**, i 12 s och ungefär 60 % in, som en påminnelse. Talaren syns i en cirkel till höger, **i färg**.
+- **Bilden glider in underifrån och videon åker upp**, som bildbytet i Magellos webbpresentation: 0,6 s med mjuk start och mjukt stopp. **Tillbaka till talaren glider inget**, då tonas bilden ut på 0,6 s. Nya punkter på samma bild tonas fram.
 - Ljudet tas alltid från det separata ljudspåret när det finns ett.
 - Mest närbild på talaren, med vidvinkel då och då. Efter ett bildinklipp kommer alltid närbilden.
 - Outro med logotypanimationen, ljudlogotypen och uppmaningen att gå in på magello.se.

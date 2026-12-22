@@ -15,9 +15,10 @@
   film.py bild MAPP vid|nara TID UT.jpg    en bild ur kameran, vid ljudspårets sekund TID
   film.py granska MAPP         bilder ur den färdiga filmen, längd och ljudnivå
 """
-import json, subprocess, sys
+import json, os, subprocess, sys
 from pathlib import Path
 ROT = Path(__file__).resolve().parent; sys.path.insert(0, str(ROT))
+os.environ['PATH'] = '/opt/homebrew/bin:/usr/local/bin:' + os.environ.get('PATH', '')      # på en ny Mac hittas programmen inte annars
 
 def ny(mapp):
     m = Path(mapp); f = m / 'film.json'

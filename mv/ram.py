@@ -34,6 +34,14 @@ def ram(p, png):
     m = B.badge(p.get('serie', 'torsdagsfika'), DIAM); im.paste(m, (CL, y1 - m.height), m)
     return np.asarray(im)[:, :, ::-1].copy()
 
+_u = np.linspace(0, 1, 1001); _bx, _by = 1.2 * (1 - _u) ** 2 * _u + 1.8 * (1 - _u) * _u ** 2 + _u ** 3, 3 * (1 - _u) * _u ** 2 + _u ** 3
+def glid(video, bild, x, dx):
+    """Bilden glider in underifrån och videon åker upp, som i Magellos webbpresentation: cubic-bezier(.4, 0, .6, 1).
+    x = hur långt (0-1), dx = så mycket x ökar per ruta. Rörelseoskärpan är medel av 12 lägen under halva rutans tid."""
+    hog, s = np.vstack([video, bild]), np.zeros(video.shape, np.float32)
+    for j in range(12): y = round(H * float(np.interp(min(1, x + dx * j / 24), _bx, _by))); s += hog[y:y + H]
+    return (s / 12 + .5).astype(np.uint8)
+
 def med_cirkel(ram_, talare):
     """talare: kvadratisk bild av talaren, i valfri storlek."""
     fr = ram_.copy(); s = cv2.resize(talare, (DIAM, DIAM), interpolation=cv2.INTER_AREA).astype(np.float32); r = fr[CT:CT + DIAM, CL:CL + DIAM]

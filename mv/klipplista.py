@@ -4,7 +4,7 @@ from .brand import FPS
 NY_BILD, NYTT_STEG = 16.0, 11.0    # så länge visas en ny bild / ett nytt steg
 PAMINN_EFTER, PAMINN = 60.0, 12.0  # pratar talaren längre än så om samma bild visas den en gång till
 MIN_REST, MERGE_GAP = 6.0, 6.0
-TONA, BYT = 0.6, 0.4               # toning in och ut, byte mellan två steg
+TONA, BYT = 0.6, 0.4               # bilden glider in och tonas ut, byte mellan två steg
 NARA, VID = [28, 22, 34, 25, 31], [9, 12, 8, 11]      # mest närbild, vidvinkel då och då
 
 class Klipplista:
@@ -40,8 +40,11 @@ class Klipplista:
     def lage(self, t): return max(int(np.searchsorted(self.starts, t, side='right')) - 1, 0)
     def alfa(self, t):
         for s, e in self.wins:
-            if s <= t < e: return min(1.0, (t - s) / TONA, (e - t) / TONA) if e - s > 2 * TONA else 1.0
+            if s <= t < e: return min(1.0, (t - s) / TONA if s > self.p.start else 1.0, (e - t) / TONA) if e - s > 2 * TONA else 1.0
         return 0.0
+    def pa_vag_in(self, t):
+        """När inklippet börjar, om en bild är på väg in just nu, annars None. In glider bilden, ut tonas den."""
+        return next((s for s, e in self.wins if self.p.start < s <= t < s + TONA and e - s > 2 * TONA), None)
     def _grund(self, t):
         if any(e - 1 <= t < e + 6 for _, e in self.wins): return 'nara'      # efter en bild: alltid närbild i minst 6 s
         return self._cuts[max(int(np.searchsorted(self._ct, t, side='right')) - 1, 0)][1]
