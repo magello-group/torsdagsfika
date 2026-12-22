@@ -1,0 +1,24 @@
+{
+  "titel": ["Titel rad 1", "rad 2"],
+  "talare": "Förnamn Efternamn",
+  "datum": "Månad År",
+  "serie": "torsdagsfika",
+  "serienamn": "Torsdagsfika",
+  "ljud": "ramaterial/ljud.wav",
+  "kameror": {
+    "vid": {"fil": "ramaterial/vidvinkel.mov", "offset": null, "balans": [1, 1, 1], "vagg": [], "vagg_hal": []},
+    "nara": {"fil": "ramaterial/narbild.mov", "offset": null, "balans": [1, 1, 1], "vagg": [], "vagg_hal": []}
+  },
+  "start": 0,
+  "slut": null,
+  "presentation": "ramaterial/presentation.pptx",
+  "skarm": null,
+  "cirkel": [600, 60, 720, 720],
+  "foto": "ramaterial/foto.jpg",
+  "foto_fokus": 0.55,
+  "foto_ljus_vagg": false,
+  "dyk": null,
+  "typsnitt_vikt": {},
+  "ord": [],
+  "kapitel": {}
+}
