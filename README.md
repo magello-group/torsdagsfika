@@ -28,7 +28,8 @@ Claude installerar några program åt dig. Det kan ta en halvtimme eller mer, be
 2. Du lägger dina filer i en mapp som Claude öppnar åt dig.
 3. Du får se ett bildförslag och ett kort test, och säger vad du tycker.
 4. Claude gör hela filmen. Räkna med en till två timmar för 45 minuter film. Datorn ska vara på och ansluten till ström.
-5. Du tittar igenom filmen och laddar upp den.
+5. Du tittar igenom filmen och laddar upp den på YouTube.
+6. Du ger länken till Claude, som lägger in den i nyheten och frågar om det ska städas efter filmen.
 
 ## Det här behöver du
 
@@ -48,6 +49,12 @@ Saknar du något av det sista? Säg det till Claude, det går ofta att lösa.
 - undertexter på svenska
 - en nyhet till magello.se, med bilder
 - hela talet som text
+
+## Filmer gjorda med det här repot
+
+| Datum | Film på YouTube | Talare | Innehåll i repot |
+|---|---|---|---|
+| 17 december 2026 | [Finns det någon där inne? Kan en AI vara medveten, och hur skulle vi märka det?](https://youtu.be/T0sO78aq1Zw) | Simon Olander Sahlén | [Nyhet](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/nyhet.md) · [Hela talet som text](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/transkribering.md) · [Bilder](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/bilder) |
 
 ## Så blir talet till text
 

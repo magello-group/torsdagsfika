@@ -1,5 +1,4 @@
 <!-- Inför publicering
-- Byt VIDEO-ID mot filmens id, det som står efter v= i YouTube-adressen. Det står på ett ställe.
 - Bild för nyhetslistan och delning: bilder/1-simon-finns-det-nagon-dar-inne.jpg
   Alt-text: Simon Olander Sahlén framför första bilden i sin dragning, Finns det någon där inne?
 -->
@@ -10,7 +9,7 @@
 
 **Ingen vet säkert om en AI kan vara medveten, men de stora AI-bolagen har redan börjat agera på frågan. Det handlade Torsdagsfikan om den 17 december, när Simon Olander Sahlén höll dragningen "Finns det någon där inne?". Se hela dragningen här, den är 45 minuter lång.**
 
-<iframe src="https://www.youtube-nocookie.com/embed/VIDEO-ID" title="Finns det någon där inne? Simon Olander Sahlén på Torsdagsfika" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/T0sO78aq1Zw" title="Finns det någon där inne? Simon Olander Sahlén på Torsdagsfika" style="width:100%;aspect-ratio:16/9;border:0" loading="lazy" allow="encrypted-media; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 ## Vad menar vi med medvetande?
 

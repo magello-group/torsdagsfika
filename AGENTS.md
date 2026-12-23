@@ -114,6 +114,26 @@ Allt om filmen står i `film.json` i filmens mapp. Fyll i den efter svaren. Se "
 13. **Granska:** `film.py granska`. Titta på bilderna. Föredraget ska ligga runt −19 till −16 LUFS. Säg tydligt vad personen själv måste titta och lyssna på.
 14. **Leverera** allt i listan nedan. Personen publicerar själv på YouTube och magello.se.
 15. **Spara sessionen** i `sessioner/`, när talaren har sagt ja. Repot är öppet, så alla kan läsa texten och se bilderna. Se `sessioner/README.md`.
+16. **Lägg in YouTube-länken.** Be om länken när personen har laddat upp filmen. Kontrollera att den går till rätt film och att filmen går att bädda in. Uppdatera sedan:
+    - nyheten, både i filmens `export/nyhet/` och i `sessioner/`: byt `VIDEO-ID` och ta bort raden om det i kommentaren överst
+    - listan "Filmer gjorda med det här repot" i `README.md`: en ny rad överst, med länk till filmen och till sessionens nyhet och text
+17. **Fråga om du ska städa.** Gör det sist, när länken är inlagd och personen har sagt att filmen ser rätt ut på YouTube. Se "Städa efter filmen" nedan.
+
+## Städa efter filmen
+
+En film tar ofta 20–40 GB. Titta efter vad som finns och hur stort det är, och fråga sedan: **"Filmen ligger på YouTube och nyheten är uppdaterad. Vill du att jag städar? Det frigör ungefär X GB."** Visa vad som försvinner och vad som blir kvar, och vänta på ja.
+
+| Vad | Förslag |
+|---|---|
+| Resten av `arbete/`, och provfilmer | Ta bort. Kan göras om från råfilerna |
+| Äldre versioner av filmen i `export/` | Ta bort |
+| Den färdiga filmen, texterna och bilderna i `export/` | Behåll. YouTube sparar en hårdare komprimerad kopia |
+| `film.json`, filmens `AGENTS.md`, `arbete/rattningar.json` och `arbete/bildbyten.json` | Behåll. De är små, kan vara rättade för hand och behövs om filmen ska göras om |
+| `ramaterial/` | Fråga särskilt. Ta bara bort det om personen säger att originalen finns sparade någon annanstans, och berätta att filmen inte kan göras om utan dem |
+
+- Flytta till papperskorgen, radera inte direkt. Säg att utrymmet blir ledigt först när papperskorgen töms.
+- Rör bara den här filmens mapp i `filmer/`, aldrig andra filmer eller filer utanför den.
+- Säger personen nej: låt allt ligga och fråga inte igen.
 
 ## film.json
 
@@ -164,7 +184,7 @@ Allt läggs i filmens `export/`. Mallarna finns i `mallar/`.
 
 - Följ språkguiden i Design Guidelines (`styleguide/sprak.html`): det viktigaste först, korta meningar, inga superlativ och inga utropstecken.
 - Beskriv vad dragningen handlar om och vad läsaren får veta. Ungefär 300–450 ord.
-- **Filmen spelas i nyheten.** Bädda in den direkt efter ingressen med en `iframe` från `youtube-nocookie.com/embed/VIDEO-ID`, i formatet 16:9. Länka inte bort läsaren till YouTube. Utgå från `mallar/nyhet.md`. Personen byter `VIDEO-ID` när filmen är uppladdad.
+- **Filmen spelas i nyheten.** Bädda in den direkt efter ingressen med en `iframe` från `youtube-nocookie.com/embed/VIDEO-ID`, i formatet 16:9. Länka inte bort läsaren till YouTube. Utgå från `mallar/nyhet.md`. Du byter `VIDEO-ID` när personen har skickat YouTube-länken.
 - Den första bilden är till nyhetslistan och delning, inte till själva texten. Där tar filmen den platsen.
 - **Hitta inte på.** Bygg texten på presentationen och på det talaren säger. Skriv aldrig ett citat som talaren inte har sagt. Fråga gärna talaren om ett citat.
 - Var tydlig med vem som står för ett påstående: talaren, en forskare eller ett bolag.
