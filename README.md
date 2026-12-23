@@ -54,7 +54,7 @@ Saknar du något av det sista? Säg det till Claude, det går ofta att lösa.
 
 | Datum | Film på YouTube | Talare | Innehåll i repot |
 |---|---|---|---|
-| 17 december 2026 | [Finns det någon där inne? Kan en AI vara medveten, och hur skulle vi märka det?](https://youtu.be/T0sO78aq1Zw) | Simon Olander Sahlén | [Nyhet](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/nyhet.md) · [Hela talet som text](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/transkribering.md) · [Bilder](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/bilder) |
+| 17 december 2026 | [Finns det någon där inne? Har AI medvetande?](https://youtu.be/T0sO78aq1Zw) | Simon Olander Sahlén | [Nyhet](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/nyhet.md) · [Hela talet som text](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/transkribering.md) · [Bilder](sessioner/finns-det-nagon-dar-inne-simon-olander-sahlen/bilder) |
 
 ## Så blir talet till text
 
